@@ -40,6 +40,7 @@
   header.pg h1 span{color:var(--hdr-accent)}
   header.pg p{margin:.5rem 0 0;color:#b9c6c9;font-size:var(--fs-sm);max-width:62ch}
   .pg-bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+  .pg-bar select{max-width:100%;min-width:0}   /* 14 Dec 2026: it was as wide as its longest option */
   .btn{font-family:var(--mono);font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;
     padding:.6em 1em;border-radius:3px;border:1px solid var(--accent);background:var(--accent);
     color:var(--ink);cursor:pointer;font-weight:700}
@@ -84,9 +85,9 @@
     opacity:.85;margin:.3rem 0 0;letter-spacing:.03em}
 
   /* ---------- questions ---------- */
-  .qs{margin-top:1rem;display:grid;gap:.7rem}
+  .qs{margin-top:1rem;display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}   /* 14 Dec 2026: was as wide as its widest select */
   .q{border:1px solid var(--border);border-radius:4px;padding:.7rem .85rem;background:var(--paper)}
-  .q__ask{font-size:var(--fs-sm);margin:0 0 .5rem}
+  .q__ask{font-size:var(--fs-sm);margin:0 0 .5rem;overflow-wrap:anywhere}
   .q__row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
   .q input[type=text],.q select.ans{font-family:var(--mono);font-size:var(--fs-xs);padding:.5em .6em;
     border-radius:3px;border:1px solid var(--border);background:var(--panel);color:var(--text);min-width:11rem}
@@ -130,8 +131,11 @@
   .score span{font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
 
   /* ---------- chain + diamond ---------- */
-  .chain{display:grid;gap:.45rem;margin-top:.6rem}
-  .chain__row{display:grid;grid-template-columns:minmax(9rem,14rem) 1fr;gap:.6rem;align-items:center}
+  .chain{display:grid;gap:.45rem;margin-top:.6rem;grid-template-columns:minmax(0,1fr)}   /* 14 Dec 2026: rows kept to the card */
+  .chain__row{display:grid;grid-template-columns:minmax(9rem,14rem) minmax(0,1fr);gap:.6rem;align-items:center}
+  .chain__row > div{overflow-wrap:anywhere}   /* paths and addresses wrap rather than run off the card */
+  .chain__row select{max-width:100%}
+  @media(max-width:520px){ .chain__row{grid-template-columns:minmax(0,1fr)} }   /* a phone: time and source above, the evidence below */
   .chain__row b{font-family:var(--mono);font-size:var(--fs-xs)}
   .diamond{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
   .dz{border:1px solid var(--border);border-radius:4px;padding:.6rem .7rem;background:var(--paper)}
@@ -163,7 +167,7 @@
   .err{color:var(--text);font-weight:700;font-size:var(--fs-xs);margin:.5rem 0 0}
   .err::before{content:"\2717\00a0"}
 
-  footer.pg{border-top:1px solid var(--border);padding:1.4rem 0 2.4rem;
+  aside.pg{border-top:1px solid var(--border);padding:1.4rem 0 2.4rem;
     font-size:var(--fs-xs);color:var(--text);font-family:var(--mono);line-height:1.7}
 
   @media print{
